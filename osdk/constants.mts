@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-8122" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-812-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.platingcoordscheduling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco8122" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco8122" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Metal Finishing Plating Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for metal-finishing plating and coating plant scheduling, crew coordination, and supply-chain logistics under ISCO-08 8122." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/plating-coord-scheduling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-8122 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-8122: cloud-itonami-isco-8122" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco8122ToRepositoryAnchor",
+    "fromObject": "Isco8122SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco8122ToCanonicalParent",
+    "fromObject": "Isco8122SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-8122-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PlatingCrewRecord": "entityId",
-  "PlatingTaskOrder": "entityId",
-  "SupplyChainLot": "entityId",
-  "GovernorDecisionLog": "entityId",
-  "PlatingLineStation": "entityId"
+  "Isco8122SchemeEntry": "schemeEntryId",
+  "Isco8122ConceptNode": "conceptNodeId",
+  "Isco8122CrosswalkEdge": "crosswalkEdgeId",
+  "Isco8122Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-plating-task": {
-    "objectType": "PlatingTaskOrder",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco8122SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-crew-to-task": {
-    "objectType": "PlatingTaskOrder",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco8122ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-governor-decision": {
-    "objectType": "GovernorDecisionLog",
-    "primaryKey": "entityId"
-  },
-  "mark-supply-lot-received": {
-    "objectType": "SupplyChainLot",
-    "primaryKey": "entityId"
-  },
-  "toggle-station-operational": {
-    "objectType": "PlatingLineStation",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco8122CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

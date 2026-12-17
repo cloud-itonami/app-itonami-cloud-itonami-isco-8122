@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlatingTaskOrder } from './PlatingTaskOrder.js';
-import type { PlatingCrewRecord } from './PlatingCrewRecord.js';
+import type { Isco8122SchemeEntry } from './Isco8122SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlatingLineStation {
+export namespace Isco8122Receipt {
   export type PropertyKeys =
-    | 'capacityPerHour'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'stationCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operatingCrews: $SingleLinkAccessor<PlatingCrewRecord>;
-    readonly runningTask: $SingleLinkAccessor<PlatingTaskOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8122SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityPerHour'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityPerHour: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace PlatingLineStation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,21 +70,39 @@ export namespace PlatingLineStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StationCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stationCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace PlatingLineStation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlatingLineStation, PlatingLineStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8122Receipt, Isco8122Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlatingLineStation.Props = keyof PlatingLineStation.Props,
-  > = $Osdk.Instance<PlatingLineStation, OPTIONS, K>;
+    K extends keyof Isco8122Receipt.Props = keyof Isco8122Receipt.Props,
+  > = $Osdk.Instance<Isco8122Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlatingLineStation.Props = keyof PlatingLineStation.Props,
+    K extends keyof Isco8122Receipt.Props = keyof Isco8122Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlatingLineStation extends $ObjectTypeDefinition {
+export interface Isco8122Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlatingLineStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8122Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlatingLineStation.ObjectSet;
-    props: PlatingLineStation.Props;
-    linksType: PlatingLineStation.Links;
-    strictProps: PlatingLineStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PlatingLineStation';
-    description: 'A physical station on the metal-finishing production line where plating or coating occurs.';
-    displayName: 'Plating Line Station';
+    objectSet: Isco8122Receipt.ObjectSet;
+    props: Isco8122Receipt.Props;
+    linksType: Isco8122Receipt.Links;
+    strictProps: Isco8122Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8122Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8122.';
+    displayName: 'ISCO-8122 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface PlatingLineStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingCrews: $ObjectMetadata.Link<PlatingCrewRecord, false>;
-      runningTask: $ObjectMetadata.Link<PlatingTaskOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8122SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityPerHour'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityPerHour: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface PlatingLineStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,21 +205,39 @@ export interface PlatingLineStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'ReceiptId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface PlatingLineStation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PlatingLineStation';
+    rid: 'ri.Isco8122Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlatingLineStation = {
+export const Isco8122Receipt = {
   type: 'object',
-  apiName: 'PlatingLineStation',
+  apiName: 'Isco8122Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlatingLineStation',
+    rid: 'ri.Isco8122Receipt',
   },
-} satisfies PlatingLineStation & { internalDoNotUseMetadata: { rid: string } } as PlatingLineStation;
+} satisfies Isco8122Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8122Receipt;
